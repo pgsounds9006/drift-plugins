@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "drift",
-  "version": "0.3.0",
-  "description": "Read the current folder or search and selected paths in Drift on Windows.",
+  "version": "0.4.0",
+  "description": "Read tabs, selections, locations, history and settings in Drift on Windows.",
   "author": {
     "name": "pgsounds9006"
   },
@@ -11,8 +11,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Drift",
-        "shortDescription": "Read your Drift selection",
-        "longDescription": "Use the current Drift folder, search query and selected paths as context. The local server only reads the last active Drift window.",
+        "shortDescription": "Read your Drift workspace",
+        "longDescription": "Use tabs, selections, saved locations, recent folders and settings from the last active Drift window. The local server provides read-only access.",
         "developerName": "pgsounds9006",
         "category": "Productivity",
         "defaultPrompt": "What do I have selected in Drift?"
