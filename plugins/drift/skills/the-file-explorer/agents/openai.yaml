@@ -1,0 +1,4 @@
+interface:
+  display_name: "Drift: The File Explorer"
+  short_description: "Find files using Drift tabs, selections and recent folders"
+  default_prompt: "Use $the-file-explorer to compare the two files selected in Drift."

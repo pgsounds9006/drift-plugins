@@ -1,7 +1,7 @@
 {
   "name": "drift",
-  "version": "0.4.0",
-  "description": "Read tabs, selections, locations, history and settings in Drift on Windows.",
+  "version": "0.5.0",
+  "description": "Drift is a file explorer. Read the current folder, selection, open tabs, saved locations, folder history and settings.",
   "author": {
     "name": "pgsounds9006"
   }

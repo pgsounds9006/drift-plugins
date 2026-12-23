@@ -1,15 +1,15 @@
 {
   "name": "drift",
-  "version": "0.4.0",
-  "description": "Read tabs, selections, locations, history and settings in Drift on Windows.",
+  "version": "0.5.0",
+  "description": "Drift is a file explorer. Read the current folder, selection, open tabs, saved locations, folder history and settings.",
   "author": {
     "name": "pgsounds9006"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Drift",
-    "shortDescription": "Read your Drift workspace",
-    "longDescription": "Use tabs, selections, saved locations, recent folders and settings from the last active Drift window. The local server provides read-only access.",
+    "shortDescription": "Explore selected files, recent folders and settings",
+    "longDescription": "Drift is a file explorer. See which files are selected, find folders you visited recently and check your keyboard shortcuts. The local server reads the last active Drift window without opening files or changing settings.",
     "developerName": "pgsounds9006",
     "category": "Productivity",
     "defaultPrompt": "What do I have selected in Drift?"

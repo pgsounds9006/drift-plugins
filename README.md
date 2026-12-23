@@ -16,7 +16,15 @@ claude plugin marketplace add pgsounds9006/drift-plugins
 claude plugin install drift@drift-plugins
 ```
 
-Open a new session, select files in Drift and ask “What do I have selected in Drift?” If you already registered the server manually, remove the duplicate registration.
+Open a new session, select two files in Drift and ask “Compare the selected files.” If you already registered the server manually, remove the duplicate registration.
+
+## Drift: The File Explorer
+
+Version 0.5.0 replaces `drift:use-drift` with [`drift:the-file-explorer`](plugins/drift/skills/the-file-explorer/SKILL.md). Update explicit skill references in your prompts. The installation name stays `drift@drift-plugins`.
+
+- “Compare these two files with the ones in the next tab.” Each tab has its own selection.
+- “Find the quote I saw yesterday.” Recent folders help narrow the search even if the file is years old.
+- “Where did the tab close button go?” The answer depends on the tab count, active tab and preferences.
 
 For a local installation, extract the marketplace ZIP from [Releases](https://github.com/pgsounds9006/drift-plugins/releases/latest) to a permanent folder. Run the same commands there using `./` as the marketplace address.
 

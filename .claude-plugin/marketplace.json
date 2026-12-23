@@ -1,6 +1,6 @@
 {
   "name": "drift-plugins",
-  "description": "Connect Claude Code to the current selection in Drift on Windows.",
+  "description": "Connect Claude Code to the Drift file explorer.",
   "owner": {
     "name": "pgsounds9006"
   },
@@ -8,7 +8,7 @@
     {
       "name": "drift",
       "source": "./plugins/drift",
-      "description": "Read the current folder, query and selection in Drift on Windows."
+      "description": "Drift is a file explorer. Read the current folder, selection, open tabs, saved locations, folder history and settings."
     }
   ]
 }
