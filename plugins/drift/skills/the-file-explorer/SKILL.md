@@ -1,13 +1,25 @@
 ---
 name: the-file-explorer
-description: Drift is a file explorer. Its tabs, selections, recent folders and settings help with requests like “compare the selected files” or “find the quote I saw yesterday.”
+description: Use the Drift file explorer to search for local files, show a collection, compare folder sizes or interpret a selection, tab, recent folder or setting. Examples include “compare the selected files” and “find the quote I saw yesterday.”
 ---
 
 # Drift: The File Explorer
 
-Drift’s read-only MCP resources describe the last active Drift window. File tools can search the folders and read the files identified there.
+Read Drift’s MCP resources for the last active window. Use a tool when the user wants a visible search, a collection or a disk usage analysis. These tools create or update tabs. Use separate file tools if the task requires reading a file’s contents.
 
-Discover the available resources from the running app. If the list is empty, check that a Drift window is open and refresh the list. After a window change or restart, read `drift://current` again. Never substitute a matching tab number from another window for a stale URI.
+Discover the available resources from the running app. If the list is empty, check that both Drift and the plugin are up to date, open a Drift window and refresh the list. After a window change or restart, read `drift://current` again. Never substitute a matching tab number from another window for a stale URI.
+
+## Find files or show results
+
+Call each tool once and wait for its execution result. The client handles progress and cancellation. Do not poll a tab or repeat a call to check completion. After a timeout or disconnection, check existing tabs before deciding whether to retry.
+
+Use `set_search` with a query such as `{"query":"ext:mp3"}`. The user sees the search in Drift. Reuse the returned `id` for follow-up searches in the same task. A `ready` result includes the match count in `total`. Only read the exact `itemsUri` if you need the matches. Follow `nextUri` for more items. A failed, stopped, superseded or stale result does not establish zero matches.
+
+Use `set_collection` to present a handpicked list. Supply a concise title and existing absolute drive paths from verified sources such as `items[].path.text`. These tools leave the original files unchanged.
+
+Use `set_usage_analysis` for disk usage comparisons. Supply `paths` with existing folders only. A scan may visit the entire subtree. Once the call finishes, read `itemsUri` for per-target measurements. A stopped or failed scan can still contain completed measurements. Check each status before reporting sizes. Partial totals may be incomplete, and overlapping folders can double-count files.
+
+Omit `id` for a new tab. To revise a tab, pass its exact returned URI as `id` and the entire new query, collection or list of analysis targets. Never retry a failed update as a new tab without user intent. Collections are temporary. Search tabs follow normal session restoration. Analysis tabs restore their targets without starting a scan.
 
 ## “Compare these two”
 
@@ -17,7 +29,7 @@ Two tabs on the same folder can have different selections. `drift://tabs` gives 
 
 A resolved selection with no items means nothing is selected. For `pending` or `stale`, a second read of the same tab may resolve the selection. If it remains unavailable or the count differs, ask which files the user meant.
 
-“Everything shown here” can be a filtered list. A search query alone may be insufficient to reproduce it. Selecting the results gives an exact list.
+“Everything shown here” can be a filtered list. Read the tab’s `itemsUri` for the current items. Multiple pages may change while you read them.
 
 ## “Find the quote I saw yesterday”
 

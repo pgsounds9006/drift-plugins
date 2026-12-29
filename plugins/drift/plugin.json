@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "drift",
-  "version": "0.6.0",
-  "description": "Drift is a file explorer. Read the current folder, selection, open tabs, saved locations, folder history and settings.",
+  "version": "0.7.0",
+  "description": "Search files, collect results, compare folder sizes and inspect the current Drift workspace.",
   "author": {
     "name": "pgsounds9006"
   },
@@ -11,8 +11,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Drift",
-        "shortDescription": "Explore selected files, recent folders and settings",
-        "longDescription": "Drift is a file explorer. See which files are selected, find folders you visited recently and check your keyboard shortcuts. The local server reads the last active Drift window without opening files or changing settings.",
+        "shortDescription": "Search files and show results in Drift",
+        "longDescription": "Drift is a file explorer. See which files are selected, find folders you visited recently and check your keyboard shortcuts. Show a search, a handpicked collection or a disk usage comparison in Drift and read the results without switching tabs.",
         "developerName": "pgsounds9006",
         "category": "Productivity",
         "defaultPrompt": "What do I have selected in Drift?"

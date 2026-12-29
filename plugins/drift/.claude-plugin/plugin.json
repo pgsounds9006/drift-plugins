@@ -1,7 +1,7 @@
 {
   "name": "drift",
-  "version": "0.6.0",
-  "description": "Drift is a file explorer. Read the current folder, selection, open tabs, saved locations, folder history and settings.",
+  "version": "0.7.0",
+  "description": "Search files, collect results, compare folder sizes and inspect the current Drift workspace.",
   "author": {
     "name": "pgsounds9006"
   }

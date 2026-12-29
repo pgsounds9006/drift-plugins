@@ -1,6 +1,6 @@
 # Drift for Codex and Claude Code
 
-Use the [Drift file explorer](https://github.com/pgsounds9006/Drift/releases/latest) on Windows x64 with Codex or Claude Code. **Update Drift first** to a build with MCP discovery, then install or update `drift@drift-plugins`. Older plugins can still read the resources they already know from the updated app.
+Use the [Drift file explorer](https://github.com/pgsounds9006/Drift/releases/latest) on Windows x64 with Codex or Claude Code. **Update both Drift and the plugin.** Drift 0.21.0 and `drift@drift-plugins` 0.7.0 introduce a new connection protocol. Older versions cannot connect to the updated counterpart.
 
 ## Codex
 
@@ -30,20 +30,31 @@ For a local installation, extract the marketplace ZIP from [Releases](https://gi
 
 ## Access
 
-The bundled [stdio bridge](https://github.com/pgsounds9006/Drift/tree/mcp-v0.5.0/crates/drift-mcp) asks the most recently active visible Drift window for its tools and resources. The current app exposes read-only resources and no tools. An app update can add definitions without replacing the bridge.
+The bundled [stdio bridge](https://github.com/pgsounds9006/Drift/tree/mcp-v0.6.0/crates/drift-mcp) asks the most recently active visible Drift window for its tools and resources. Available tools depend on the running app. An app update can add definitions without replacing the bridge.
 
 With Drift closed or only in the tray, the lists are empty. Open a window and refresh the lists if your client does not process change notifications. If your client cached an earlier startup failure, reconnect the plugin. After a restart, use the new tab URIs from `drift://current` or `drift://tabs`.
+
+| Tool | What it does |
+| --- | --- |
+| `set_search` | Open an editable search with `query`. Waits for the first page and returns the tab ID, status, match count and `itemsUri`. |
+| `set_collection` | Display a temporary named list with `title` and `paths` (1–512 existing absolute drive paths). |
+| `set_usage_analysis` | Compare disk usage for folders in `paths`. Waits for the scan to finish. Read `itemsUri` for per-folder measurements. |
+
+Call a tool once and wait for the result. Clients that request progress can show scan updates. Cancelling an in-flight call stops its search or scan and leaves the tab open. Other requests can run while it finishes. Client time limits may end a call before the bridge's 30-minute limit.
+
+All three `set_` tools open a tab and return its URI as `id`. Pass that ID to replace the same kind of tab in the same window without switching tabs. A collection replacement supplies the entire list. Collections last until the tab or window closes.
 
 | Resource | What it returns |
 | --- | --- |
 | `drift://current` | Active tab ID and URI, plus the settings or about page if open |
 | `drift://tabs` | Ordered tab titles, IDs and URIs |
-| `drift://tabs/{id}` | Committed location, search or recent view and selection for that tab |
+| `drift://tabs/{id}` | Committed location, search, collection, usage analysis or recent view and selection for that tab |
+| `drift://tabs/{id}/items` | Folder, search or collection items, or usage analysis target summaries. Follow the exact `itemsUri` and `nextUri` returned by Drift. |
 | `drift://locations` | Saved sidebar folders |
 | `drift://history` | Recent folders and visit times |
 | `drift://settings` | Preferences and keyboard bindings. Append `/appearance`, `/interaction`, `/tabs` or `/shortcuts` for one section. |
 | `drift://about` | App and server versions |
 
-Paths, search terms, history and preferences may be shared with your AI client and model. The server does not open file contents, modify files, activate tabs or return update addresses.
+Paths, search terms, history and preferences may be shared with your AI client and model. The server does not open file contents, modify files or return update addresses.
 
-Drift verifies the executable signature. Another application in the same Windows login session can also run the signed server and request this information.
+Drift verifies the executable signature. Other applications in the same Windows login session can run the signed server, request this information and create or update search, collection and disk usage tabs. A disk usage scan can traverse an entire folder tree.
