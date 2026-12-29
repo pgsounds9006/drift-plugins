@@ -23,6 +23,9 @@ $serverVersion = $exe.VersionInfo.ProductVersion
 if ($exe.VersionInfo.ProductName -cne 'Drift MCP' -or $serverVersion -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+$') {
     throw 'Invalid Drift MCP server.'
 }
+if ([version]$serverVersion -lt [version]'0.5.0') {
+    throw 'This plugin requires a discovery bridge (Drift MCP 0.5.0 or later).'
+}
 # Only the public point for the Drift Actions signer is needed here.
 $key = [Convert]::FromHexString('047E948CA6696F4A49C73B713E65D24C0EBDB1B9E6254D3EA728A73EAA0CACE90F1899362F271466B1A38C9F89B7420D09B1283B0155E19A6DA05195C3A6D33089')
 $params = [Security.Cryptography.ECParameters]@{

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "drift",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Drift is a file explorer. Read the current folder, selection, open tabs, saved locations, folder history and settings.",
   "author": {
     "name": "pgsounds9006"

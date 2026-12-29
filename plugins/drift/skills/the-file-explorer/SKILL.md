@@ -7,6 +7,8 @@ description: Drift is a file explorer. Its tabs, selections, recent folders and 
 
 Drift’s read-only MCP resources describe the last active Drift window. File tools can search the folders and read the files identified there.
 
+Discover the available resources from the running app. If the list is empty, check that a Drift window is open and refresh the list. After a window change or restart, read `drift://current` again. Never substitute a matching tab number from another window for a stale URI.
+
 ## “Compare these two”
 
 An attachment or an editor selection may already identify both files. For files selected in Drift, `drift://current` links to the active tab through `uri`. The tab keeps its selection even when a settings page covers it.
@@ -27,7 +29,7 @@ For “the folder I saved in the sidebar,” `drift://locations` lists saved fol
 
 ## “Where did the tab close button go?”
 
-In Drift 0.4.0, a lone tab has no close button. With several tabs open and `alwaysShowCloseButtons` off, an inactive tab shows its button on hover. `drift://tabs` and `drift://settings/tabs` together distinguish these cases.
+A lone tab has no close button. With several tabs open and `alwaysShowCloseButtons` off, an inactive tab shows its button on hover. `drift://tabs` and `drift://settings/tabs` together distinguish these cases.
 
 The `tab_3` entry in `drift://settings/shortcuts` gives the keys for switching to the third tab. If the shortcut fails, the tab count and whether focus is in the address field or file list both matter.
 

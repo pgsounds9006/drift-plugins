@@ -1,15 +1,13 @@
-## 0.5.0
+## 0.6.0
 
 ### 한국어
 
-- 스킬 이름이 `drift:use-drift`에서 `drift:the-file-explorer`로 바뀌었습니다. 저장한 프롬프트에서 스킬을 직접 지정했다면 새 이름을 사용하세요. 설치 이름은 `drift@drift-plugins` 그대로입니다.
-- “이 두 파일 비교해 줘”처럼 요청하면 탭별 선택을 확인하고 개수가 다를 때 대상을 다시 묻도록 안내합니다.
-- “어제 봤던 견적서”를 찾을 때는 어제 방문한 폴더를 단서로 삼습니다. 수정일과 문서에 적힌 발행일도 구분합니다.
-- 탭 닫기 버튼이 보이지 않는 이유를 설명할 때 탭 수, 활성 탭과 표시 설정을 함께 확인하도록 안내합니다.
+- 먼저 MCP 기능 검색을 지원하는 Drift로 업데이트한 뒤 기존 `drift@drift-plugins`를 업데이트하세요. 설치 이름과 stdio 연결 방식은 그대로입니다.
+- 플러그인이 최근에 활성화한 Drift 창에서 도구와 리소스 목록을 가져옵니다. 현재는 읽기 전용 리소스만 제공합니다.
+- 창이 없으면 목록이 비어 있습니다. Drift를 열거나 재시작한 뒤 변경 알림을 처리하지 않는 클라이언트에서는 목록을 다시 불러오세요. 이전 창의 탭 주소는 새 창에서 사용할 수 없습니다.
 
 ### English
 
-- The skill is now `drift:the-file-explorer`. Update saved prompts that explicitly name `drift:use-drift`. The installation name stays `drift@drift-plugins`.
-- For “compare these two files,” the skill guides the agent to check the selection in the relevant tab and ask if the count differs.
-- For “the quote I saw yesterday,” the skill uses recent folder visits as a starting point. It distinguishes visits from file edits and document issue dates.
-- For a missing tab close button, the skill considers the tab count, active tab and display preferences together.
+- Update Drift to a build with MCP discovery first, then update `drift@drift-plugins`. The installation name and stdio connection stay the same.
+- The plugin discovers tools and resources from the most recently active Drift window. The current app offers read-only resources only.
+- Lists are empty while no window is open. If your client ignores change notifications, refresh its lists after opening or restarting Drift. Tab URIs from the previous window expire when it closes.
