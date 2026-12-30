@@ -1,9 +1,9 @@
-## 0.7.2
+## 0.7.3
 
 ### 한국어
 
-- AI가 로케이션 목록에서 각 항목의 상위 섹션과 그룹을 확인하고, 같은 폴더를 여러 곳에 등록해도 각 등록을 구분하도록 안내합니다.
+- AI가 Drift에서 받은 수정 시각, 파일·폴더 크기와 드라이브 여유 공간을 추가 조회 없이 사용하고, 폴더 용량이 부분 합계이거나 측정 후 변경이 있으면 구분하도록 안내합니다.
 
 ### English
 
-- The skill explains how to identify the parent section or group of each location and distinguish repeated registrations of the same folder.
+- The skill guides AI clients to reuse modification times, file and folder sizes and free drive space from Drift without extra queries, and to flag partial totals and changes since measurement.

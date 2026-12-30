@@ -55,6 +55,8 @@ All three `set_` tools open a tab and return its URI as `id`. Pass that ID to re
 | `drift://settings` | Preferences and keyboard bindings. Append `/appearance`, `/interaction`, `/tabs` or `/shortcuts` for one section. |
 | `drift://about` | App and server versions |
 
-Paths, drive labels, section and group names, search terms, history and preferences may be shared with your AI client and model. The server does not open file contents, modify files or return update addresses.
+Selections and lists can include displayed names, modification times and sizes. Folder sizes can include a measurement time and flags for partial totals or later changes. Drive roots in Locations and tab details can include total, used and free space. Drift uses values it already has for these fields.
+
+This metadata, paths, drive labels, section and group names, search terms, history and preferences may be shared with your AI client and model. The server does not open file contents, modify files or return update addresses.
 
 Drift verifies the executable signature. Other applications in the same Windows login session can run the signed server, request this information and create or update search, collection and disk usage tabs. A disk usage scan can traverse an entire folder tree.

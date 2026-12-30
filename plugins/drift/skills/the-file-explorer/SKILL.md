@@ -17,7 +17,7 @@ Use `set_search` with a query such as `{"query":"ext:mp3"}`. The user sees the s
 
 Use `set_collection` to present a handpicked list. Supply a concise title and existing absolute drive paths from verified sources such as `items[].path.text`. These tools leave the original files unchanged.
 
-Use `set_usage_analysis` for disk usage comparisons. Supply `paths` with existing folders only. A scan may visit the entire subtree. Once the call finishes, read `itemsUri` for per-target measurements. A stopped or failed scan can still contain completed measurements. Check each status before reporting sizes. Partial totals may be incomplete, and overlapping folders can double-count files.
+Use the sizes already in the selection or list for comparisons. Use `set_usage_analysis` when the user needs a fresh measurement or a breakdown. Supply `paths` with existing folders only. A scan may visit the entire subtree. Once the call finishes, read `itemsUri` for per-target measurements. A stopped or failed scan can still contain completed measurements. Check each status before reporting sizes. Partial totals may be incomplete, and overlapping folders can double-count files.
 
 Omit `id` for a new tab. To revise a tab, pass its exact returned URI as `id` and the entire new query, collection or list of analysis targets. Never retry a failed update as a new tab without user intent. Collections are temporary. Search tabs follow normal session restoration. Analysis tabs restore their targets without starting a scan.
 
@@ -29,7 +29,9 @@ Two tabs on the same folder can have different selections. `drift://tabs` gives 
 
 A resolved selection with no items means nothing is selected. For `pending` or `stale`, a second read of the same tab may resolve the selection. If it remains unavailable or the count differs, ask which files the user meant.
 
-“Everything shown here” can be a filtered list. Read the tab’s `itemsUri` for the current items. Multiple pages may change while you read them.
+Use `selection.items` directly for selected rows. “Everything shown here” can be a filtered list. Read the tab’s `itemsUri` for the current list. Multiple pages may change while you read them.
+
+Both can include `name`, `modifiedAtMs` (Unix milliseconds) and `sizeBytes`. Folder sizes may include `sizeObservedAtMs`. Flag partial totals (`sizePartial`) and later changes (`changedSinceMeasurement`). A missing or null size is unknown. Drive roots can include `totalBytes`, `usedBytes` and `freeBytes` on the tab’s `target` and in `drift://locations`. Use these values without an extra read or scan to report what Drift shows.
 
 ## “Find the quote I saw yesterday”
 
