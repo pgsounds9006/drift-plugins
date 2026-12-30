@@ -1,6 +1,6 @@
 {
   "name": "drift",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Search files, collect results, compare folder sizes and inspect the current Drift workspace.",
   "author": {
     "name": "pgsounds9006"
@@ -17,7 +17,8 @@
   "mcpServers": {
     "drift": {
       "type": "stdio",
-      "command": "${PLUGIN_ROOT}/bin/drift-mcp.exe"
+      "command": "${PLUGIN_ROOT}/bin/drift-mcp.exe",
+      "startup_timeout_sec": 60
     }
   }
 }
