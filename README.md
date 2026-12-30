@@ -50,11 +50,11 @@ All three `set_` tools open a tab and return its URI as `id`. Pass that ID to re
 | `drift://tabs` | Ordered tab titles, IDs and URIs |
 | `drift://tabs/{id}` | Committed location, search, collection, usage analysis or recent view and selection for that tab |
 | `drift://tabs/{id}/items` | Folder, search or collection items, or usage analysis target summaries. Follow the exact `itemsUri` and `nextUri` returned by Drift. |
-| `drift://locations` | Saved sidebar folders |
+| `drift://locations` | Flat `items` in sidebar order, from drives and sync roots through saved folders, sections and groups to the Recycle Bin. Each child refers to its section or group by `parentId`, even when collapsed. |
 | `drift://history` | Recent folders and visit times |
 | `drift://settings` | Preferences and keyboard bindings. Append `/appearance`, `/interaction`, `/tabs` or `/shortcuts` for one section. |
 | `drift://about` | App and server versions |
 
-Paths, search terms, history and preferences may be shared with your AI client and model. The server does not open file contents, modify files or return update addresses.
+Paths, drive labels, section and group names, search terms, history and preferences may be shared with your AI client and model. The server does not open file contents, modify files or return update addresses.
 
 Drift verifies the executable signature. Other applications in the same Windows login session can run the signed server, request this information and create or update search, collection and disk usage tabs. A disk usage scan can traverse an entire folder tree.

@@ -37,7 +37,7 @@ The quote could be years old. Yesterday’s folder visits give a starting point.
 
 `drift://history` lists each folder’s latest visit, newest first. Visit times (`visitedAtMs`) are Unix milliseconds. “Yesterday” follows the user’s local time. A later visit can replace an earlier one. The history doesn’t say which files were opened.
 
-For “the folder I saved in the sidebar,” `drift://locations` lists saved folders in display order.
+For “the folder I saved in the sidebar,” read `drift://locations`. Read the flat `items` array in order. Match each `parentId` to the preceding section or group with that `id`. Top-level items omit `parentId`. Include entries in collapsed branches. Preserve separate IDs for repeated registrations of the same path. Use `kind: "folder"` for user registrations. Drives, sync roots and the Recycle Bin are built in. Group names describe the sidebar layout and do not form part of a folder path.
 
 ## “Where did the tab close button go?”
 

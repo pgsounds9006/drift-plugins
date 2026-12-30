@@ -1,9 +1,9 @@
-## 0.7.1
+## 0.7.2
 
 ### 한국어
 
-- Codex에서 Drift MCP 브리지가 늦게 시작될 때도 도구를 불러올 수 있도록 초기 연결을 최대 60초간 기다립니다. 도구 실행 제한 시간은 그대로입니다.
+- AI가 로케이션 목록에서 각 항목의 상위 섹션과 그룹을 확인하고, 같은 폴더를 여러 곳에 등록해도 각 등록을 구분하도록 안내합니다.
 
 ### English
 
-- Codex now waits up to 60 seconds for the Drift MCP bridge to start so tools can load even on slower systems. Tool execution timeouts are unchanged.
+- The skill explains how to identify the parent section or group of each location and distinguish repeated registrations of the same folder.
